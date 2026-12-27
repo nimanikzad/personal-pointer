@@ -10,7 +10,7 @@ archive="$base/personal-pointer-$version-macos-universal.zip"
 [[ ! -e "$stage" && ! -e "$base/unpacked" ]]
 mkdir -p "$stage"
 ditto "build/native/Personal Pointer.app" "$app"
-macdeployqt "$app" -no-translations -codesign=-
+macdeployqt "$app" -codesign=-
 # Seal the top-level resources after embedding Qt frameworks and plugins.
 codesign --force --sign - --timestamp=none "$app"
 cp -R packaging/licenses "$stage/"

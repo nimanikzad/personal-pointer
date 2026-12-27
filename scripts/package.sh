@@ -35,7 +35,8 @@ cmake --install "$build" --prefix "$staged" --strip
 cp "$src/packaging/user_install.py" "$staged/install.py"
 cp "$src"/{LICENSE,README.md,SECURITY.md,CONTRIBUTING.md,THIRD_PARTY_NOTICES.md,CHANGELOG.md} "$staged"
 cp -R "$src"/{docs,protocols} "$staged"
-mkdir "$staged/packaging"
+mkdir -p "$staged/packaging/icons"
+cp "$src/packaging/icons/128.png" "$staged/packaging/icons/"
 cp "$src/packaging/niri.kdl" "$staged/packaging/"
 readelf -hW "$staged/bin/personal-pointer" | grep -E 'Type:.*DYN'
 readelf -dW "$staged/bin/personal-pointer" | grep BIND_NOW

@@ -1,0 +1,46 @@
+name: Bug report · گزارش مشکل
+description: Tell us which keys you pressed and what happened. فارسی هم می‌تونی بنویسی.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English and فارسی are both welcome. Please omit personal content, passwords, tokens and screenshots of sensitive windows. For security issues, see [SECURITY.md](https://github.com/nimanikzad/personal-pointer/blob/main/SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: App version · نسخه‌ی برنامه
+      placeholder: 2.4.0-rc1
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Desktop · محیط اجرا
+      options:
+        - Linux / KDE Wayland
+        - Linux / niri
+        - Windows x64
+        - macOS / Apple Silicon
+        - macOS / Intel
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS version, display scale and keyboard layout · نسخه‌ی سیستم، مقیاس تصویر و زبان کیبورد
+      placeholder: Fedora 44 / 125% / English + Persian
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce this? · مراحل تکرار مشکل
+      description: Include the mode, physical keys and whether it also happens in practice.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior · انتظار داشتی چی بشه و چی شد؟
+    validations:
+      required: true

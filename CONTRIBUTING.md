@@ -44,6 +44,7 @@ To render synthetic previews without capturing a user's desktop, create a direct
 - `app/policy/` maps physical keys to grid rectangles, interprets modifier taps, orders numeric codes and integrates pointer speed.
 - `app/Controller.cpp` owns the active mode, focus, timeouts, pending click and drag lifecycle.
 - `app/kde/` handles KGlobalAccel, the desktop portal, EIS, window snapshots and accessible targets.
+- `app/native/` implements Windows and macOS shortcut registration, pointer output and launch behavior.
 - `app/wayland/` implements the opt-in niri backend.
 - `app/ui/` contains native Qt Widgets settings, the practice board and the transparent overlay.
 - `packaging/` contains the desktop entry, keyboard helper, sample niri bindings, install helper, window script and icon artwork.

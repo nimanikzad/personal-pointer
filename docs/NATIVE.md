@@ -1,5 +1,7 @@
 # Personal Pointer for Windows and macOS
 
+[راهنمای فارسی](NATIVE.fa.md) · [English overview](../README.md) · [Linux](LINUX.md)
+
 **2.4.0-rc1 · Preview for testing.** These builds use the same grid, movement engine, practice area, appearance controls and Persian/English interface as the Linux application.
 
 | | Windows x64 | macOS 13+ on Apple Silicon and Intel |
