@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Personal Pointer
+Name[fa]=نشانگر شخصی
+Exec=personal-pointer --background
+TryExec=personal-pointer
+Icon=local.nima.PersonalPointer
+Type=Application
+OnlyShowIn=KDE;
+StartupNotify=false

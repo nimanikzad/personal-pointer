@@ -1,0 +1,4 @@
+partial alphanumeric_keys
+xkb_symbols "chapehzad" {
+    key <LSGT> { type[Group1]="ONE_LEVEL", symbols[Group1]=[ F24 ] };
+};

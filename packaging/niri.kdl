@@ -1,0 +1,14 @@
+// Optional. Install personal-pointer on PATH before using these bindings.
+// Opening the settings window and enabling pointer control is a separate step.
+// Optionally use the ISO key between left Shift and Z. If its unshifted
+// symbol is less, replace the two lines inside binds with the following.
+// This reserves the bare key for the grid. Use Shift+comma for < on US.
+// If the key emits F24 instead, replace less with F24 on both lines.
+//   less repeat=false { spawn "personal-pointer" "--grid"; }
+//   Ctrl+less repeat=false { spawn "personal-pointer" "--free"; }
+binds {
+    Mod+Alt+Space repeat=false { spawn "personal-pointer" "--grid"; }
+    Mod+Alt+F repeat=false { spawn "personal-pointer" "--free"; }
+}
+// Uncomment if you want a tray icon at sign-in.
+// spawn-at-startup "personal-pointer" "--background"

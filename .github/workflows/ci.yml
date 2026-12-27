@@ -1,0 +1,33 @@
+name: Fedora build and tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  fedora:
+    runs-on: ubuntu-latest
+    container: fedora:44
+    timeout-minutes: 20
+    steps:
+      - name: Install build and test dependencies
+        run: |
+          dnf install -y git gcc gcc-c++ cmake ninja-build pkgconf-pkg-config \
+            qt6-qtbase-devel qt6-qtwayland layer-shell-qt-devel kf6-kglobalaccel-devel \
+            wayland-devel libxkbcommon-devel libei-devel libeis-devel dbus-daemon \
+            python3 desktop-file-utils google-noto-sans-fonts google-noto-sans-mono-fonts
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and run isolated tests
+        run: |
+          cmake --preset desktop
+          cmake --build --preset desktop --parallel 2
+          ctest --preset desktop --output-on-failure
+          desktop-file-validate packaging/local.nima.PersonalPointer.desktop
+          cmake --install build/desktop --strip --prefix "$PWD/build/staged"
+          python3 tests/test_install.py build/staged
+          python3 tests/test_keymap.py

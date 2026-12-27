@@ -1,0 +1,8 @@
+/build/
+/dist/
+/.cache/
+/.idea/
+*.user
+*.log
+__pycache__/
+*.pyc

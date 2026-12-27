@@ -1,0 +1,34 @@
+[Desktop Entry]
+Type=Application
+Name=Personal Pointer
+Name[fa]=نشانگر شخصی
+GenericName=Keyboard pointer control
+GenericName[fa]=کنترل نشانگر با کیبورد
+Exec=personal-pointer
+Icon=local.nima.PersonalPointer
+Terminal=false
+Categories=Utility;Accessibility;
+Keywords=Personal Pointer;نشانگر شخصی;mouse;keyboard;wayland;grid;accessibility;
+Keywords[fa]=نشانگر شخصی;Personal Pointer;نشانگر;ماوس;موس;کیبورد;شبکه;
+StartupNotify=false
+Actions=Grid;Free;Preview;Quit;
+
+[Desktop Action Grid]
+Name=Open grid
+Name[fa]=بازکردن شبکه
+Exec=personal-pointer --grid
+
+[Desktop Action Free]
+Name=Free move
+Name[fa]=حرکت آزاد
+Exec=personal-pointer --free
+
+[Desktop Action Preview]
+Name=Grid preview
+Name[fa]=پیش‌نمایش شبکه
+Exec=personal-pointer --preview
+
+[Desktop Action Quit]
+Name=Quit Personal Pointer
+Name[fa]=خروج کامل
+Exec=personal-pointer --quit

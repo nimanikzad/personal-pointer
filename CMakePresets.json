@@ -1,0 +1,19 @@
+{
+  "version": 5,
+  "configurePresets": [
+    {
+      "name": "core",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/core",
+      "cacheVariables": {"BUILD_DESKTOP": "OFF", "CMAKE_BUILD_TYPE": "Debug"}
+    },
+    {
+      "name": "desktop",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/desktop",
+      "cacheVariables": {"BUILD_DESKTOP": "ON", "CMAKE_BUILD_TYPE": "Release"}
+    }
+  ],
+  "buildPresets": [{"name": "core", "configurePreset": "core"}, {"name": "desktop", "configurePreset": "desktop"}],
+  "testPresets": [{"name": "core", "configurePreset": "core"}, {"name": "desktop", "configurePreset": "desktop"}]
+}
