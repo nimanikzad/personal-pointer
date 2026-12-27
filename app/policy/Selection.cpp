@@ -86,9 +86,10 @@ QVector<Cell> partition(QRect rect, const KeyProfile &profile)
     cells.reserve(KeyProfile::keyCount);
     const int half = rect.width() / 2;
     std::size_t key = 0;
-    for (int row = 0; row < int(rows.size()); ++row) {
-        const int y = rect.y() + boundary(rect.height(), row, rows.size());
-        const int end = rect.y() + boundary(rect.height(), row + 1, rows.size());
+    constexpr auto rowCount = static_cast<int>(rows.size());
+    for (int row = 0; row < rowCount; ++row) {
+        const int y = rect.y() + boundary(rect.height(), row, rowCount);
+        const int end = rect.y() + boundary(rect.height(), row + 1, rowCount);
         const auto addHalf = [&](int start, int width, int count) {
             for (int col = 0; col < count; ++col, ++key) {
                 const int left = start + boundary(width, col, count);

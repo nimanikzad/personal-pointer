@@ -27,6 +27,10 @@ bash scripts/macos.sh
 
 Both scripts package into a fresh `dist/native` directory and rerun the deployed app with `--self-test`. This renders both languages and checks the grid and default disabled state. It does not post input or require an Accessibility grant.
 
+## Isolated desktop tests
+
+The hosted workflow also builds a separate test executable on disposable Windows and Apple Silicon runners. It opens the native overlay, checks bilingual practice, routes synthetic physical key events to the focused Qt window, selects keypad 4, reopens the grid and cancels it. On Windows the test checks OS hit testing over its own window before exercising real left and right button delivery. It never requests macOS Accessibility. The desktop test is disabled in ordinary builds. A passing job does not establish behavior with a physical keyboard, another app or mixed-DPI displays.
+
 ## Candidate verification
 
 1. In GitHub Actions, run **Windows and macOS candidates** on the reviewed commit, or use the exact version tag. Pushing to `main` also starts both workflows. Review the separate Fedora workflow on the same commit. The Windows and Apple Silicon builds and the Intel test of the same universal app must succeed before the combined archive job runs. Download the **release-candidates** artifact, check its SHA256SUMS and confirm the source commit. A universal binary still needs an actual run on each architecture.

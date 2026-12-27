@@ -34,7 +34,7 @@ namespace {
 
 const QColor panel(16, 23, 31, 244);
 const QColor mainText(248, 250, 252);
-const QColor accent(125, 230, 215);
+const QColor targetAccent(125, 230, 215);
 const QColor cellLine(237, 244, 250, 132);
 
 void card(QPainter &painter, const QRectF &rect, const QColor &fill, const QColor &stroke, qreal radius)
@@ -68,7 +68,7 @@ bool drawKey(QPainter &painter, const QRectF &cell, const QString &label, const 
     }
     const QRectF chip(center.x() - chipWidth / 2, center.y() - chipHeight / 2, chipWidth, chipHeight);
     const bool markTarget = crosshair && chip.adjusted(-6, -6, 6, 6).contains(*crosshair);
-    card(painter, chip, panel, markTarget ? accent : QColor(255, 255, 255, 45), std::min(chipHeight / 3, 8.0));
+    card(painter, chip, panel, markTarget ? targetAccent : QColor(255, 255, 255, 45), std::min(chipHeight / 3, 8.0));
     painter.setPen(mainText);
     painter.drawText(chip, Qt::AlignCenter | Qt::TextSingleLine, label);
     return markTarget;
