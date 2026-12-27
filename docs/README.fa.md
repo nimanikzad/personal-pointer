@@ -7,8 +7,11 @@
 <h1 align="center">نشانگر شخصی</h1>
 
 <p align="center">
-  <strong>کنترل ماوس با کیبورد در لینوکس، ویندوز و مک</strong><br>
-  راهنمای فارسی · <a href="../README.md" lang="en" dir="ltr"><strong>English</strong></a>
+  <strong>کنترل ماوس با کیبورد در لینوکس، ویندوز و مک</strong>
+</p>
+
+<p align="center">
+  <strong><a href="#دانلود-و-نصب">دانلود و نصب</a></strong> · <a href="https://github.com/nimanikzad/personal-pointer/releases/tag/v2.4.0-rc1">صفحه‌ی انتشار</a> · <a href="../README.md" lang="en" dir="ltr"><strong>English guide</strong></a>
 </p>
 
 «نشانگر شخصی» یه برنامه‌ی رایگان و متن‌بازه که باهاش میتونی ماوس رو با کیبورد کنترل کنی. فرض کن داری فارسی می‌نویسی و میخوای روی یه دکمه‌ی کوچیک گوشه‌ی صفحه کلیک کنی. شبکه رو باز کن و 3 حرفی رو که روی دکمه می‌بینی، به‌ترتیب بزن. ماوس میره وسط همون خونه. حالا با <kbd>Enter</kbd> کلیک کن یا یکی از 9 نقطه‌ی داخل خونه رو انتخاب کن. برنامه جای فیزیکی کلیدها رو می‌خونه و لازم نیست زبان کیبورد رو عوض کنی.
@@ -18,18 +21,20 @@
   <img src="images/target-fa.png" width="48%" alt="انتخاب نقطه‌ی میانی سمت چپ با کلید J در مرحله‌ی دوم">
 </p>
 
-## نصب و میانبرهای شروع
+## دانلود و نصب
 
-نسخه‌ی <bdi dir="ltr">2.4.0-rc1</bdi> آزمایشیه. برای شروع [سورس برنامه رو دانلود کن](https://github.com/nimanikzad/personal-pointer/archive/refs/heads/main.zip). فایل ZIP حاوی کد برنامه‌ست و برای اجرا باید اول بسازیش. [راهنمای فارسی ساخت برنامه](BUILD.fa.md) قدم‌های لازم برای لینوکس، ویندوز و مک رو توضیح میده.
+نسخه‌ی <bdi dir="ltr">2.4.0-rc1</bdi> آزمایشیه. از ستون اول فایل سیستم‌عاملت رو بگیر و از ستون دوم راهنمای نصبش رو باز کن. برای استفاده از این فایل‌ها لازم نیست خودت برنامه رو از روی سورس بسازی.
 
-بعد از ساخت، روی اسم سیستم‌عاملت توی جدول بزن تا راهنمای استفاده و حذف برنامه رو ببینی. بسته‌های آزمایشی مک و ویندوز هنوز امضای معتبر ناشر ندارن. اگه سیستم‌عامل جلوی اجرا رو گرفت، تنظیمات امنیتی رو ضعیف نکن.
+| دانلود مستقیم | راهنمای نصب | بازکردن شبکه | حرکت آزاد |
+| ---: | ---: | ---: | ---: |
+| [ویندوز 64 بیتی](https://github.com/nimanikzad/personal-pointer/releases/download/v2.4.0-rc1/personal-pointer-2.4.0-rc1-windows-x64.zip) | [ویندوز](NATIVE.fa.md) | <kbd dir="ltr">Ctrl + Alt + G</kbd> | <kbd dir="ltr">Ctrl + Alt + F</kbd> |
+| [مک با تراشه‌ی اپل یا اینتل](https://github.com/nimanikzad/personal-pointer/releases/download/v2.4.0-rc1/personal-pointer-2.4.0-rc1-macos-universal.zip) | [مک از نسخه‌ی 13](NATIVE.fa.md) | <kbd dir="ltr">Control + Option + G</kbd> | <kbd dir="ltr">Control + Option + F</kbd> |
+| [فدورا 44 برای x86-64](https://github.com/nimanikzad/personal-pointer/releases/download/v2.4.0-rc1/personal-pointer-2.4.0-rc1-fedora44-x86_64.tar.gz) | [KDE روی Wayland](LINUX.fa.md) | <kbd dir="ltr">Meta + Alt + Space</kbd> یا کلید اختصاصی کنار Z | یه ضربه‌ی کوتاه به <kbd>Ctrl</kbd> |
+| [فدورا 44 برای x86-64](https://github.com/nimanikzad/personal-pointer/releases/download/v2.4.0-rc1/personal-pointer-2.4.0-rc1-fedora44-x86_64.tar.gz) | [niri](LINUX.fa.md) | <kbd dir="ltr">Mod + Alt + Space</kbd> | <kbd dir="ltr">Mod + Alt + F</kbd> |
 
-| راهنمای نصب | بازکردن شبکه | حرکت آزاد |
-| ---: | ---: | ---: |
-| [لینوکس با KDE روی Wayland](LINUX.fa.md) | <kbd dir="ltr">Meta + Alt + Space</kbd> یا کلید اختصاصی کنار Z | یه ضربه‌ی کوتاه به <kbd>Ctrl</kbd> |
-| [لینوکس با niri](LINUX.fa.md) | <kbd dir="ltr">Mod + Alt + Space</kbd> | <kbd dir="ltr">Mod + Alt + F</kbd> |
-| [ویندوز 64 بیتی](NATIVE.fa.md) | <kbd dir="ltr">Ctrl + Alt + G</kbd> | <kbd dir="ltr">Ctrl + Alt + F</kbd> |
-| [مک با تراشه‌ی اپل یا اینتل از macOS 13](NATIVE.fa.md) | <kbd dir="ltr">Control + Option + G</kbd> | <kbd dir="ltr">Control + Option + F</kbd> |
+**قبل از اجرا**، هش فایل رو با [فهرست SHA-256](https://github.com/nimanikzad/personal-pointer/releases/download/v2.4.0-rc1/SHA256SUMS) مقایسه کن. ویندوز به [بسته‌ی اجرایی مایکروسافت برای x64](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) نیاز داره. فایل ویندوز امضای ناشر نداره و نسخه‌ی مک هنوز تأیید اپل رو نگرفته. اگه سیستم‌عامل جلوی اجرا رو گرفت، تنظیمات امنیتی رو ضعیف نکن.
+
+برای ساخت برنامه، [سورس همین نسخه](https://github.com/nimanikzad/personal-pointer/releases/download/v2.4.0-rc1/personal-pointer-2.4.0-rc1-source.tar.gz) یا [آخرین سورس پروژه](https://github.com/nimanikzad/personal-pointer/archive/refs/heads/main.zip) رو بگیر و [راهنمای فارسی ساخت برنامه](BUILD.fa.md) رو بخون.
 
 میانبرهای niri طبق [فایل نمونه](../packaging/niri.kdl) هستن و باید توی تنظیمات خودت فعال بشن. توی KDE با یه ضربه‌ی کوتاه به <kbd>Shift</kbd> میتونی شماره‌ی دکمه‌ها و لینک‌هایی رو ببینی که برنامه‌ی مقصد به سیستم معرفی می‌کنه. این قابلیت مخصوص KDE هست. روی X11 امکان کنترل ماوس وجود نداره.
 

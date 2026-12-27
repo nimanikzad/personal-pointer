@@ -5,8 +5,15 @@
 <h1 align="center">Personal Pointer</h1>
 
 <p align="center">
-  <strong>Use your keyboard as a mouse on Linux, Windows and macOS</strong><br>
-  English · <a href="docs/README.fa.md" lang="fa" dir="rtl"><strong>راهنمای فارسی</strong></a>
+  <strong>Use your keyboard as a mouse on Linux, Windows and macOS</strong>
+</p>
+
+<p align="center">
+  <a href="docs/README.fa.md" lang="fa" dir="rtl" title="راهنمای فارسی، دانلود و آموزش نصب"><img src="docs/images/persian-guide.svg" width="344" alt="راهنمای فارسی"></a>
+</p>
+
+<p align="center">
+  <strong><a href="https://github.com/nimanikzad/personal-pointer/releases/tag/v2.4.0-rc1">Download 2.4.0-rc1</a></strong> · Windows x64 · macOS Universal · Fedora 44
 </p>
 
 Personal Pointer is a free, open-source tool for pointing, clicking, dragging and scrolling without leaving the keyboard. Type the three-letter code over a button to move the pointer to it. Press <kbd>Enter</kbd> to click, or pick one of nine finer points. For continuous movement, use <kbd>I</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> or the arrow keys.
@@ -22,21 +29,16 @@ Grid shortcuts follow physical key positions, so they stay the same when you swi
 
 ## Get started
 
-**2.4.0-rc1 · Source preview.** [Download the source ZIP](https://github.com/nimanikzad/personal-pointer/archive/refs/heads/main.zip) or clone the repository. Build the app from the extracted folder.
+Choose your download and open the setup guide for your desktop. This [release candidate](https://github.com/nimanikzad/personal-pointer/releases/tag/v2.4.0-rc1) is for testing. Compare the archive with [SHA256SUMS](https://github.com/nimanikzad/personal-pointer/releases/download/v2.4.0-rc1/SHA256SUMS) before unpacking it.
 
-```sh
-git clone https://github.com/nimanikzad/personal-pointer.git
-cd personal-pointer
-```
+| Download | Setup | Open the grid | Free movement |
+| --- | --- | --- | --- |
+| [Windows x64 · ZIP](https://github.com/nimanikzad/personal-pointer/releases/download/v2.4.0-rc1/personal-pointer-2.4.0-rc1-windows-x64.zip) | [Windows](docs/NATIVE.md) | `Ctrl + Alt + G` | `Ctrl + Alt + F` |
+| [macOS 13+ · Universal ZIP](https://github.com/nimanikzad/personal-pointer/releases/download/v2.4.0-rc1/personal-pointer-2.4.0-rc1-macos-universal.zip) | [Apple Silicon and Intel](docs/NATIVE.md) | `Control + Option + G` | `Control + Option + F` |
+| [Fedora 44 x86-64 · TAR.GZ](https://github.com/nimanikzad/personal-pointer/releases/download/v2.4.0-rc1/personal-pointer-2.4.0-rc1-fedora44-x86_64.tar.gz) | [KDE Plasma on Wayland](docs/LINUX.md) | `Meta + Alt + Space` or the optional ISO key | Tap `Ctrl` alone |
+| [Fedora 44 x86-64 · TAR.GZ](https://github.com/nimanikzad/personal-pointer/releases/download/v2.4.0-rc1/personal-pointer-2.4.0-rc1-fedora44-x86_64.tar.gz) | [niri](docs/LINUX.md#niri) | `Mod + Alt + Space` | `Mod + Alt + F` |
 
-Follow the build instructions for [Fedora 44](CONTRIBUTING.md#fedora-44), [Windows x64](docs/RELEASE.md#windows-powershell) or [macOS](docs/RELEASE.md#macos). The table below links to the setup guides for each desktop. The Windows and macOS test builds have no verified publisher signature. Keep your operating system’s security checks enabled.
-
-| Desktop and setup | Open the grid | Free movement |
-| --- | --- | --- |
-| [Linux · KDE Plasma on Wayland](docs/LINUX.md) | `Meta + Alt + Space` or the optional ISO key | Tap `Ctrl` alone |
-| [Linux · niri](docs/LINUX.md#niri) | `Mod + Alt + Space` | `Mod + Alt + F` |
-| [Windows x64](docs/NATIVE.md) | `Ctrl + Alt + G` | `Ctrl + Alt + F` |
-| [macOS 13+ · Apple Silicon and Intel](docs/NATIVE.md) | `Control + Option + G` | `Control + Option + F` |
+**Before you run it** · Windows needs the [Microsoft x64 C++ runtime](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist). The Windows executable is unsigned. The Mac app is ad hoc signed and has no Apple notarization. If a download is blocked, keep your system protections enabled. The Fedora build uses system libraries.
 
 KDE Plasma on Wayland is the primary Linux target. Tap <kbd>Shift</kbd> to show numbered hints on controls that expose accessibility information. Type a two-digit number to click. Experimental niri support uses the [example bindings](packaging/niri.kdl) on one unrotated display. X11 is unsupported.
 
@@ -89,6 +91,15 @@ On Windows and macOS, a focus change closes the overlay. It may end a drag early
 - Practice works without pointer access. Control is opt-in. Pause or quit from the tray or menu bar. The app has no telemetry or account system. See [permissions and local storage](SECURITY.md) for what each desktop allows and how to revoke access.
 
 ## Development
+
+[Download the release source](https://github.com/nimanikzad/personal-pointer/releases/download/v2.4.0-rc1/personal-pointer-2.4.0-rc1-source.tar.gz) or [get the current source ZIP](https://github.com/nimanikzad/personal-pointer/archive/refs/heads/main.zip). For a development checkout, use Git.
+
+```sh
+git clone https://github.com/nimanikzad/personal-pointer.git
+cd personal-pointer
+```
+
+Build from the extracted folder or checkout on [Fedora 44](CONTRIBUTING.md#fedora-44), [Windows x64](docs/RELEASE.md#windows-powershell) or [macOS](docs/RELEASE.md#macos).
 
 Personal Pointer is written in C++20 and Qt 6. See the latest test runs for [Fedora](https://github.com/nimanikzad/personal-pointer/actions/workflows/ci.yml) and [Windows and macOS](https://github.com/nimanikzad/personal-pointer/actions/workflows/native.yml). Platform adapters use Wayland, Win32 and macOS APIs. The [build guide](CONTRIBUTING.md) covers the source layout, isolated Linux desktop tests and prerequisites. The [release checklist](docs/RELEASE.md) explains how to verify the native packages.
 

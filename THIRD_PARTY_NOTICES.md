@@ -4,11 +4,9 @@
 
 The desktop previews dynamically link Qt 6.11.3 and include Qt libraries, plugins and their dependencies. The application MIT license does not cover those components. License texts accompany each candidate in `licenses/`. Qt libraries may be replaced with compatible builds. Users may modify the libraries and reverse engineer the application for debugging those modifications. Rebuild and re-sign modified bundles as needed.
 
-- [Qt 6.11.3 submodule sources and notices](https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/) · [Qt licensing guidance](https://www.qt.io/development/open-source-lgpl-obligations)
-- The local Windows preview uses [Fedora MinGW Qt](https://packages.fedoraproject.org/pkgs/mingw-qt6-qtbase/mingw64-qt6-qtbase/). See `licenses/windows-libraries.txt` in that preview for the binary and source RPM names. The MSVC workflow uses a different Qt kit.
-- The local Mac preview uses the Qt macOS universal kit. See the Qt Base component inventory supplied alongside it.
-
-Before public release, review the exact shipped dependencies and supply the required corresponding sources, notices and relinking information for that build.
+- [Qt Base 6.11.3 corresponding source, including third-party notices](https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtbase-everywhere-src-6.11.3.tar.xz) · [Mirrors and checksums](https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtbase-everywhere-src-6.11.3.tar.xz.mirrorlist) · [Qt licensing guidance](https://www.qt.io/development/open-source-lgpl-obligations)
+- Both published desktop ZIPs use the unmodified Qt Base 6.11.3 kits in [the SDK installer](scripts/ci-qt.py). The Windows build uses MSVC x64. The macOS kit includes arm64 and x86_64. The source archive above has SHA-256 `46de0710b594945a5d446ae44354daa386141c6903c53781b2ca547bc62f8f8f`.
+- [GNU LGPLv3](packaging/licenses/LGPL-3.0-only.txt) and [GNU GPLv3](packaging/licenses/GPL-3.0-only.txt) accompany the builds. To relink, build a compatible Qt kit from source, set `QT_ROOT_DIR` to its installation prefix, put its `bin` directory first on PATH and use the [platform build and packaging commands](docs/RELEASE.md#native-builds). Use a fresh build directory. The macOS packaging script applies an ad hoc signature to the rebuilt bundle.
 
 ## Linux
 

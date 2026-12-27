@@ -1,6 +1,6 @@
 # Desktop release checklist
 
-The Windows and macOS artifacts here are test candidates. Public distribution is a separate decision. The native workflow has read-only repository permissions and creates artifacts only.
+[2.4.0-rc1](https://github.com/nimanikzad/personal-pointer/releases/tag/v2.4.0-rc1) is a public pre-release for testing. Stable releases still require the checks below. The native workflow has read-only repository permissions and creates artifacts only.
 
 ## Native builds
 
