@@ -467,7 +467,15 @@ private slots:
                     QTest::qWait(10);
                     if (!destination.isEmpty() && fa && dark)
                         QVERIFY(view.grab().save(destination + QString("/small-%1-%2.png").arg(view.width()).arg(i)));
-                    QCOMPARE(qobject_cast<QScrollArea *>(tabs->currentWidget())->horizontalScrollBar()->maximum(), 0);
+                    auto *area = qobject_cast<QScrollArea *>(tabs->currentWidget());
+                    QVERIFY(area);
+                    if (i == 1) {
+                        auto *title = area->findChild<QLabel *>("layoutPreviewTitle");
+                        QVERIFY(title && title->wordWrap());
+                    }
+                    const auto why = QString("Page %1, Persian %2, dark %3, viewport %4, content %5")
+                                         .arg(i).arg(fa).arg(dark).arg(area->viewport()->width()).arg(area->widget()->width());
+                    QVERIFY2(area->horizontalScrollBar()->maximum() == 0, qPrintable(why));
                 }
             }
         }

@@ -367,6 +367,8 @@ QPushButton *button(const QString &label, const QString &name, Symbol icon = Sym
 QLabel *heading(const QString &title)
 {
     auto *label = new QLabel(title);
+    // A wider fallback font must not push adjacent buttons off a narrow page.
+    label->setWordWrap(true);
     label->setObjectName("heading");
     return label;
 }
