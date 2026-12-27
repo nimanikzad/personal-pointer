@@ -4,6 +4,7 @@
 
 - Added Windows x64 and macOS universal test builds with desktop hotkeys, tray or menu bar control, and opt-in pointer access.
 - Shared the three grid layouts, physical-key translation, movement and practice UI in Persian and English. On Windows and Mac, Shift + Space sends a double-click in free movement, even if the destination takes focus on the first click.
+- Fixed a macOS overlay focus issue so typing reaches the grid while mouse events pass through to the target.
 - Added isolated input tests, a deployed executable self-test, package inspection and an artifact-only CI workflow. See [release checks](docs/RELEASE.md) for outstanding native verification.
 
 ## 2.3.0

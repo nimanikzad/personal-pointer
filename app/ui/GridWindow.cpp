@@ -537,6 +537,11 @@ GridWindow::GridWindow()
         layer->setKeyboardInteractivity(LayerShellQt::Window::KeyboardInteractivityNone);
         m_capsState.start(this);
     }
+#elif defined(Q_OS_MACOS)
+    // Cocoa refuses keyboard focus for WindowTransparentForInput. Keep
+    // this a key window and let activateOverlay pass through only mouse
+    // events using NSWindow.ignoresMouseEvents.
+    setFlags(Qt::Window | Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint | Qt::NoDropShadowWindowHint);
 #else
     setFlags(Qt::Window | Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint
              | Qt::WindowTransparentForInput | Qt::NoDropShadowWindowHint);
