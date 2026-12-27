@@ -15,7 +15,7 @@
 
 Check the archive against the SHA256SUMS supplied with the same build. A checksum catches a changed download. It cannot identify the publisher by itself. These previews have no trusted publisher certificate. If the operating system blocks a build, leave its protections enabled and wait for a signed release.
 
-- **Windows** · Extract the entire ZIP into a new folder and run `personal-pointer.exe` there as a normal user. Keep the DLLs and plugin folders beside it. The MinGW preview includes its runtime. MSVC builds from Actions require the current [Microsoft x64 C++ runtime](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
+- **Windows** · Extract the entire ZIP into a new folder and run `personal-pointer.exe` there as a normal user. Keep the DLLs and plugin folders beside it. MSVC builds from Actions require the current [Microsoft x64 C++ runtime](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
 - **macOS** · Extract the ZIP in Finder. Move **Personal Pointer.app** to Applications before granting access. Start it and use practice first. This test bundle carries an ad hoc signature. It has no Developer ID or Apple notarization.
 - In **Pointer control**, try **F G L** and then **J** in the practice diagram. The practice area and full-screen preview never click. Select **Enable control** for real input. On macOS review the Accessibility prompt. If needed, enable Personal Pointer in **System Settings → Privacy & Security → Accessibility**, then choose **Enable control** again. The app requires a deliberate enable action on each launch. The macOS system grant can outlast the app.
 

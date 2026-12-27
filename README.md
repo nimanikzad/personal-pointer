@@ -5,13 +5,15 @@
 <h1 align="center">Personal Pointer</h1>
 
 <p align="center">
-  <strong>Keyboard mouse control for Linux, Windows and macOS</strong><br>
+  <strong>Use your keyboard as a mouse on Linux, Windows and macOS</strong><br>
   English · <a href="docs/README.fa.md" lang="fa" dir="rtl"><strong>راهنمای فارسی</strong></a>
 </p>
 
-Type three keys to move the pointer anywhere on your screen. Press <kbd>Enter</kbd> to click, or pick one of nine smaller targets. You can also steer with <kbd>I</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> or the arrow keys. Personal Pointer uses physical key positions, so switching between English and Persian keeps the grid in the same place.
+Personal Pointer is a free, open-source tool for pointing, clicking, dragging and scrolling without leaving the keyboard. Type the three-letter code over a button to move the pointer to it. Press <kbd>Enter</kbd> to click, or pick one of nine finer points. For continuous movement, use <kbd>I</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> or the arrow keys.
 
-[Get started](#get-started) · [Mouse shortcuts](#mouse-shortcuts) · [Build from source](CONTRIBUTING.md) · [Privacy](SECURITY.md) · [Changelog](CHANGELOG.md)
+Grid shortcuts follow physical key positions, so they stay the same when you switch between English and Persian. You can practice without granting mouse access.
+
+[Get started](#get-started) · [Keyboard grid](#how-the-keyboard-grid-works) · [Mouse shortcuts](#mouse-shortcuts) · [Privacy](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 <p align="center">
   <img src="docs/images/control.png" width="48%" alt="Keyboard practice with the F band highlighted in the six-band grid">
@@ -20,7 +22,14 @@ Type three keys to move the pointer anywhere on your screen. Press <kbd>Enter</k
 
 ## Get started
 
-**2.4.0-rc1 is a release candidate.** The links below open setup guides. Windows and macOS test packages do not have verified publisher signatures. Keep your operating system’s security checks enabled.
+**2.4.0-rc1 · Source preview.** [Download the source ZIP](https://github.com/nimanikzad/personal-pointer/archive/refs/heads/main.zip) or clone the repository. Build the app from the extracted folder.
+
+```sh
+git clone https://github.com/nimanikzad/personal-pointer.git
+cd personal-pointer
+```
+
+Follow the build instructions for [Fedora 44](CONTRIBUTING.md#fedora-44), [Windows x64](docs/RELEASE.md#windows-powershell) or [macOS](docs/RELEASE.md#macos). The table below links to the setup guides for each desktop. The Windows and macOS test builds have no verified publisher signature. Keep your operating system’s security checks enabled.
 
 | Desktop and setup | Open the grid | Free movement |
 | --- | --- | --- |
@@ -29,7 +38,7 @@ Type three keys to move the pointer anywhere on your screen. Press <kbd>Enter</k
 | [Windows x64](docs/NATIVE.md) | `Ctrl + Alt + G` | `Ctrl + Alt + F` |
 | [macOS 13+ · Apple Silicon and Intel](docs/NATIVE.md) | `Control + Option + G` | `Control + Option + F` |
 
-The niri shortcuts use the [example bindings](packaging/niri.kdl) on one unrotated display. KDE also offers numbered hints for accessible controls. X11 is unsupported. For Windows and Mac build instructions, see the [native build guide](docs/RELEASE.md).
+KDE Plasma on Wayland is the primary Linux target. Tap <kbd>Shift</kbd> to show numbered hints on controls that expose accessibility information. Type a two-digit number to click. Experimental niri support uses the [example bindings](packaging/niri.kdl) on one unrotated display. X11 is unsupported.
 
 ### Try a click without moving your mouse
 
@@ -81,7 +90,7 @@ On Windows and macOS, a focus change closes the overlay. It may end a drag early
 
 ## Development
 
-Personal Pointer is written in C++20 and Qt 6. Platform adapters use Wayland, Win32 and macOS APIs. The [build guide](CONTRIBUTING.md) covers the source layout, isolated Linux desktop tests and prerequisites. The [release checklist](docs/RELEASE.md) explains how to verify the native packages.
+Personal Pointer is written in C++20 and Qt 6. See the latest test runs for [Fedora](https://github.com/nimanikzad/personal-pointer/actions/workflows/ci.yml) and [Windows and macOS](https://github.com/nimanikzad/personal-pointer/actions/workflows/native.yml). Platform adapters use Wayland, Win32 and macOS APIs. The [build guide](CONTRIBUTING.md) covers the source layout, isolated Linux desktop tests and prerequisites. The [release checklist](docs/RELEASE.md) explains how to verify the native packages.
 
 Found a problem? [Open a bug report](https://github.com/nimanikzad/personal-pointer/issues/new/choose) with your OS, keyboard layout, display scaling and the shortest sequence that reproduces it. Leave out passwords, tokens and screenshots of private windows.
 

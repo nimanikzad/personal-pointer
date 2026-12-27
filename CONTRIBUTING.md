@@ -1,5 +1,7 @@
 # Building Personal Pointer
 
+[راهنمای فارسی ساخت برنامه](docs/BUILD.fa.md) · [English overview](README.md)
+
 For Windows and macOS follow the [native build and test guide](docs/RELEASE.md). The remaining instructions cover Linux. Use a Wayland desktop for interactive testing. A normal CTest run only needs the offscreen Qt platform and a private D-Bus session. The desktop target uses C++20, Qt 6.11 or later, CMake 3.24 or later, a C compiler for the generated Wayland client protocol, and Ninja.
 
 ## Fedora 44
