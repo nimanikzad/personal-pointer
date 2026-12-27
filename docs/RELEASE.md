@@ -4,12 +4,12 @@ The Windows and macOS artifacts here are test candidates. Public distribution is
 
 ## Native builds
 
-Use a clean checkout, CMake 3.24 or newer, Qt 6.11.3 Desktop with Widgets and Test, and Python 3. On Windows select the x64 MSVC 2022 Qt kit. On Mac use the universal Qt kit and Xcode with the macOS SDK. Put Qt's bin directory on PATH and set QT_ROOT_DIR to the kit.
+Use a clean checkout, CMake 3.24 or newer, Qt 6.11.3 Desktop with Widgets and Test, and Python 3. On Windows use the x64 MSVC Qt kit with Visual Studio 2022 or 2026 and the matching CMake generator. For VS 2026 use CMake 4.2 or later. On Mac use the universal Qt kit and Xcode with the macOS SDK. Put Qt's bin directory on PATH and set QT_ROOT_DIR to the kit.
 
 ### Windows PowerShell
 
 ```powershell
-cmake -S . -B build/native -G "Visual Studio 17 2022" -A x64 "-DCMAKE_PREFIX_PATH=$env:QT_ROOT_DIR"
+cmake -S . -B build/native -A x64 "-DCMAKE_PREFIX_PATH=$env:QT_ROOT_DIR"
 cmake --build build/native --config Release --parallel
 ctest --test-dir build/native -C Release --output-on-failure --no-tests=error
 ./scripts/windows.ps1
@@ -29,7 +29,7 @@ Both scripts package into a fresh `dist/native` directory and rerun the deployed
 
 ## Candidate verification
 
-1. In GitHub Actions, run **Windows and macOS candidates** on the reviewed commit, or use the exact version tag. Review the separate Fedora workflow on the same commit. Both native jobs must succeed before the combined archive job runs. Download the **release-candidates** artifact, check its SHA256SUMS and confirm the source commit. A universal binary still needs an actual run on each architecture.
+1. In GitHub Actions, run **Windows and macOS candidates** on the reviewed commit, or use the exact version tag. Review the separate Fedora workflow on the same commit. The Windows and Apple Silicon builds and the Intel test of the same universal app must succeed before the combined archive job runs. Download the **release-candidates** artifact, check its SHA256SUMS and confirm the source commit. A universal binary still needs an actual run on each architecture.
 2. On clean machines with no Qt development kit, extract the archive and run the full [keyboard exercise](NATIVE.md). Record the OS version and CPU, keyboard layout, scale, shortcut conflicts, pause/quit, uninstall and results. Try English and Persian, two displays with different scaling, Num Lock on and off, a failed or revoked permission, and focus loss. Check drag separately. Verify the overlay never posts an extra click after exit. Test against harmless windows only.
 3. Review third-party notices, corresponding sources and the Qt deployment for the specific binaries. Check user-facing strings, including the release suffix in CMake and Windows version resources. Never upload local caches, test profiles, logs, credentials or signing keys.
 4. For a trusted public build, sign Windows with an authorized signing identity and verify Authenticode. Sign the Mac frameworks, plugins and app in dependency order with a Developer ID Application identity and hardened runtime. Notarize, staple, check with codesign and Gatekeeper, then repackage and retest. Recalculate SHA256SUMS **after** signing, notarization and final packaging. Never publish a candidate under a stable label.
